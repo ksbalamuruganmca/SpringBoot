@@ -1,0 +1,110 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.demo'
+version = '0.0.1-SNAPSHOT'
+description = 'FirstSprintBootProgram'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(18)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+//    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+//    implementation 'org.springframework.boot:spring-boot-starter-integration'
+//    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+//    implementation 'com.azure.spring:spring-cloud-azure-starter'
+//    implementation 'com.azure.spring:spring-cloud-azure-starter-active-directory'
+//    implementation 'com.azure.spring:spring-cloud-azure-starter-data-cosmos'
+//    implementation 'com.azure.spring:spring-cloud-azure-starter-integration-storage-queue'
+//    implementation 'com.azure.spring:spring-cloud-azure-starter-jdbc-mysql'
+//    implementation 'com.azure.spring:spring-cloud-azure-starter-jdbc-postgresql'
+//    implementation 'com.azure.spring:spring-cloud-azure-starter-keyvault'
+//    implementation 'com.azure.spring:spring-cloud-azure-starter-storage'
+//    implementation 'org.springframework.cloud:spring-cloud-config-server'
+//    implementation 'org.springframework.cloud:spring-cloud-starter-circuitbreaker-reactor-resilience4j'
+//    implementation 'org.springframework.cloud:spring-cloud-starter-config'
+////    implementation 'org.springframework.cloud:spring-cloud-starter-gateway-server-webflux'
+//    implementation 'org.springframework.cloud:spring-cloud-starter-loadbalancer'
+//    implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
+//    implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-server'
+//    implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
+//    implementation 'org.springframework.cloud:spring-cloud-starter-zookeeper-discovery'
+//    implementation 'org.springframework.integration:spring-integration-jdbc'
+//    implementation 'org.springframework.integration:spring-integration-jpa'
+//    implementation 'org.springframework.integration:spring-integration-r2dbc'
+//    implementation 'org.springframework.modulith:spring-modulith-starter-core'
+//    implementation 'org.springframework.modulith:spring-modulith-starter-jdbc'
+//    implementation 'org.springframework.modulith:spring-modulith-starter-jpa'
+//    implementation 'com.graphql-java:java-dataloader:3.3.0'
+//    compileOnly 'org.projectlombok:lombok'
+//    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+////    developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+////    developmentOnly 'com.azure.spring:spring-cloud-azure-docker-compose'
+//    runtimeOnly 'com.h2database:h2'
+//    runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
+//    runtimeOnly 'com.mysql:mysql-connector-j'
+//    runtimeOnly 'org.postgresql:postgresql'
+//    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+//    annotationProcessor 'org.projectlombok:lombok'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+//    testImplementation 'io.projectreactor:reactor-test'
+//    testImplementation 'org.springframework.integration:spring-integration-test'
+//    testImplementation 'org.springframework.modulith:spring-modulith-starter-test'
+//    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Spring Boot Starter Web (MVC + REST APIs)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+//    implementation 'com.microsoft.sqlserver:mssql-jdbc:12.8.1.jre11'
+    implementation 'mysql:mysql-connector-java:8.0.33'
+    // Spring Data JPA for ORM
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // In-memory H2 Database (for dev/test)
+//    runtimeOnly 'com.h2database:h2'
+
+    // Or MySQL driver (uncomment if using MySQL instead of H2)
+//     runtimeOnly 'mysql:mysql-connector-java:8.0.33'
+
+    // Lombok (optional)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Dev tools (auto reload in dev mode)
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+//dependencyManagement {
+//    imports {
+//        mavenBom "com.azure.spring:spring-cloud-azure-dependencies:${springCloudAzureVersion}"
+//        mavenBom "org.springframework.modulith:spring-modulith-bom:${springModulithVersion}"
+//        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+//    }
+//}
+
+//generateJava {
+//    schemaPaths = ["${projectDir}/src/main/resources/graphql-client"]
+//    packageName = 'com.demo.firstsprintbootprogram.codegen'
+//    generateClient = true
+//}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
